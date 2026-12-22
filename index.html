@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2f2f2f">
+  <title>Quote calculator | Orly Moving</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,700;1,900&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/calculator.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="./" aria-label="Orly Moving, quote calculator"><b>ORLY</b> <i>MOVING</i></a>
+    <nav>
+      <a id="admin-link" href="admin.html" hidden>Edit rates</a>
+      <button id="sign-out" type="button" hidden>Sign out</button>
+    </nav>
+  </header>
+
+  <p id="loading-view" class="notice">Loading…</p>
+
+  <main id="login-view" class="login" hidden>
+    <h1>Quote calculator</h1>
+    <form id="login-form" class="card" novalidate>
+      <label for="password">Representative password</label>
+      <input id="password" type="password" autocomplete="current-password">
+      <p id="login-error" class="error" role="alert"></p>
+      <button id="login-button" class="primary" type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <main id="main-view" hidden>
+    <h1>Quote calculator</h1>
+    <p id="notice" class="notice" hidden></p>
+
+    <div id="calculator" class="columns" hidden>
+      <form id="job-form" class="card" novalidate>
+        <div class="card-head">
+          <h2>The move</h2>
+          <button id="new-quote" class="text-button" type="button">New quote</button>
+        </div>
+
+        <label for="area">Square feet of the home</label>
+        <input id="area" name="area" type="number" inputmode="decimal" min="1" step="any" placeholder="e.g. 1200">
+
+        <fieldset>
+          <legend>Loading difficulty</legend>
+          <div id="loading-options" class="levels"></div>
+          <p class="scale"><span>Easiest</span><span>Hardest</span></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Unloading difficulty</legend>
+          <div id="unloading-options" class="levels"></div>
+          <p class="scale"><span>Easiest</span><span>Hardest</span></p>
+        </fieldset>
+
+        <label for="distance">Distance range (hours)</label>
+        <input id="distance" name="distance" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 0.5 for 30 minutes">
+      </form>
+
+      <section class="card" aria-labelledby="offer-title">
+        <div class="card-head"><h2 id="offer-title">The offer</h2></div>
+
+        <fieldset>
+          <legend>Crew size</legend>
+          <div id="crew-options" class="crews"></div>
+        </fieldset>
+
+        <p id="missing" class="missing"></p>
+        <div id="result" aria-live="polite" hidden>
+          <dl class="totals">
+            <div><dt>Estimated time</dt><dd id="time"></dd><dd id="time-decimal" class="sub"></dd></div>
+            <div class="price"><dt>Recommended price</dt><dd id="price"></dd><dd id="rate" class="sub"></dd></div>
+          </dl>
+          <dl class="parts">
+            <div><dt>Loading</dt><dd id="part-loading"></dd></div>
+            <div><dt>Unloading</dt><dd id="part-unloading"></dd></div>
+            <div><dt>Distance</dt><dd id="part-distance"></dd></div>
+          </dl>
+          <p class="hint">The total is rounded to the nearest 15 minutes.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

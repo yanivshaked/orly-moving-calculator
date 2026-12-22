@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Must match the addresses in js/config.js.
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'admin@orlymoving.com';
+    }
+    function isRep() {
+      return request.auth != null && request.auth.token.email == 'rep@orlymoving.com';
+    }
+
+    match /config/pricing {
+      allow get: if isRep() || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['levels', 'crews', 'updatedAt'])
+        && request.resource.data.levels is list && request.resource.data.levels.size() > 0
+        && request.resource.data.crews is list && request.resource.data.crews.size() > 0;
+    }
+    // Everything else is denied.
+  }
+}

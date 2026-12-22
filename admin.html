@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2f2f2f">
+  <title>Rates | Orly Moving</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,700;1,900&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="./" aria-label="Orly Moving, quote calculator"><b>ORLY</b> <i>MOVING</i></a>
+    <nav>
+      <a id="calculator-link" href="./">Calculator</a>
+      <button id="sign-out" type="button" hidden>Sign out</button>
+    </nav>
+  </header>
+
+  <p id="loading-view" class="notice">Loading…</p>
+
+  <main id="login-view" class="login" hidden>
+    <h1>Rates admin</h1>
+    <form id="login-form" class="card" novalidate>
+      <label for="password">Admin password</label>
+      <input id="password" type="password" autocomplete="current-password">
+      <p id="login-error" class="error" role="alert"></p>
+      <button id="login-button" class="primary" type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <main id="main-view" hidden>
+    <h1>Rates admin</h1>
+    <form id="pricing-form" novalidate hidden>
+      <div class="columns">
+        <section class="card">
+          <div class="card-head"><h2>Difficulty levels</h2></div>
+          <p class="hint">Extra time added to loading or unloading at each level.</p>
+          <table>
+            <thead><tr><th scope="col">Level</th><th scope="col">Added time (%)</th><td></td></tr></thead>
+            <tbody id="levels"></tbody>
+          </table>
+          <button id="add-level" class="text-button" type="button">Add level</button>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Crew sizes</h2></div>
+          <p class="hint">How fast each crew works, and what it costs.</p>
+          <table>
+            <thead><tr><th scope="col">Movers</th><th scope="col">Sq ft / hour</th><th scope="col">Price / hour ($)</th><td></td></tr></thead>
+            <tbody id="crews"></tbody>
+          </table>
+          <button id="add-crew" class="text-button" type="button">Add crew size</button>
+        </section>
+      </div>
+      <button id="save" class="primary" type="submit">Save rates</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+  </main>
+</body>
+</html>
