@@ -38,6 +38,8 @@
   <main id="login-view" class="login" hidden>
     <h1>Rates admin</h1>
     <form id="login-form" class="card" novalidate>
+      <!-- Browsers save passwords per host name and username, ignoring the path. This keeps the entries apart. -->
+      <input class="visually-hidden" type="text" name="username" autocomplete="username" value="orly-admin" readonly tabindex="-1" aria-hidden="true">
       <label for="password">Admin password</label>
       <input id="password" type="password" autocomplete="current-password">
       <p id="login-error" class="error" role="alert"></p>
